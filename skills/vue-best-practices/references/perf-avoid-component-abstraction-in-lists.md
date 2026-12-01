@@ -27,10 +27,7 @@ A wrapper is a candidate for removal when it exists only to add another componen
 
 ```vue
 <template>
-    <UserRow
-        v-for="user in users"
-        :key="user.id"
-        :user="user" />
+    <UserRow v-for="user in users" :key="user.id" :user="user" />
 </template>
 ```
 

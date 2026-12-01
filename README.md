@@ -12,7 +12,7 @@
 
 | Skill | 用途 | Local | Upstream | 同步状态 | 本地状态 |
 | --- | --- | --- | --- | --- | --- |
-| [`vue-best-practices`](./skills/vue-best-practices/) | Vue 3 / Composition API / uni-app Vue 开发实践 | **v18.6.0-personal.7** | **v18.0.0** | 🔵 **Customized** | ✅ **Active** |
+| [`vue-best-practices`](./skills/vue-best-practices/) | Vue 3 / Composition API / uni-app Vue 开发实践 | **v18.6.0-personal.8** | **v18.0.0** | 🔵 **Customized** | ✅ **Active** |
 | [`grilling`](./skills/grilling/) | 需求/方案压力测试与执行前高返工风险歧义澄清 | **v1.2.0-personal.3** | **unversioned @ 85f83d3** | 🔵 **Customized** | ✅ **Active** |
 | [`powershell-windows-cli`](./skills/powershell-windows-cli/) | PowerShell / CMD 与 Windows 编码兼容、native CLI 使用规范 | **v1.2.0-personal.2** | **snapshot @ 90a5953** | 🔵 **Customized** | ✅ **Active** |
 
@@ -67,7 +67,7 @@ GitHub tag `v*` 会触发 Release workflow，从根 `skills/<name>/` 分别生�
 
 ```text
 grilling-1.2.0-personal.3.zip
-vue-best-practices-18.6.0-personal.7.zip
+vue-best-practices-18.6.0-personal.8.zip
 powershell-windows-cli-1.2.0-personal.2.zip
 SHA256SUMS.txt
 ```
@@ -87,7 +87,7 @@ references/
 
 - **Local path:** [`skills/vue-best-practices/`](./skills/vue-best-practices/)
 - **Upstream:** [`vuejs-ai/skills`](https://github.com/vuejs-ai/skills/tree/main/skills/vue-best-practices)
-- **Local version:** `18.6.0-personal.7`
+- **Local version:** `18.6.0-personal.8`
 - **Based on upstream:** `18.0.0`
 - **Sync state:** Customized
 - **License:** MIT

@@ -41,9 +41,7 @@ If the project already provides a virtual-list abstraction, the application code
 
 ```vue
 <template>
-    <ProjectVirtualList
-        :items="users"
-        item-key="id">
+    <ProjectVirtualList :items="users" item-key="id">
         <template #default="{ item }">
             <UserCard :user="item" />
         </template>

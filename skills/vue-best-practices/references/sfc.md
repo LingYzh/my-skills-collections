@@ -15,6 +15,7 @@ Use Vue SFCs as the normal component format in build-based Vue projects. Keep la
 - Keep template, script, and component-local styles together in the SFC by default
 - Choose JS / JS + JSDoc / TS according to the main Skill's stability tiers
 - Use four-space indentation in all SFC sections
+- Wrap template attributes at the project's line-width limit
 - Keep `>` and `/>` on the same line as the final attribute
 - Use PascalCase component filenames and component tags unless the existing project has an explicit incompatible convention
 - Keep templates declarative and extract non-trivial derivation to script
@@ -26,16 +27,20 @@ Use Vue SFCs as the normal component format in build-based Vue projects. Keep la
 - Choose `v-if` vs `v-show` based on lifecycle and toggle behavior
 - Apply the uni-app platform gate before using DOM-specific assumptions
 
-## Format Template Tag Endings
+## Format Template Attributes
 
-Place the opening tag's `>` or the self-closing tag's `/>` on the same line as the final attribute, even when the attributes span multiple lines. Keep the delimiter with the tag name when there are no attributes.
+Use the project's configured line-width limit or follow its existing convention. Fit as many complete attributes as possible on the first line and on each continuation line. Wrap to the next line only when the next attribute would exceed that limit. Indent continuation lines by four spaces.
+
+Place the opening tag's `>` or the self-closing tag's `/>` on the same line as the final attribute, counting the delimiter toward the line width. Keep it with the tag name when there are no attributes.
+
+The Vue tag examples use a 100-column limit.
 
 ```vue
 <template>
-    <UserCard class="profile-card" :user="user"
-        @select="selectUser">
-        <UserAvatar class="profile-card__avatar" :user="user"
-            v-if="showAvatar" />
+    <UserCard class="profile-card" :user="user" :display-name="displayName" :subtitle="subtitle"
+        @select="selectUser" @dismiss="dismissUser">
+        <UserAvatar class="profile-card__avatar" :user="user" :fallback-label="fallbackLabel"
+            :size="avatarSize" v-if="showAvatar" />
     </UserCard>
 </template>
 ```
@@ -214,9 +219,7 @@ Prefer stable primitive IDs or other stable primitive values.
 
 ```vue
 <template>
-    <li
-        v-for="item in items"
-        :key="item.id">
+    <li v-for="item in items" :key="item.id">
         {{ item.name }}
     </li>
 </template>
@@ -238,9 +241,7 @@ const activeUsers = computed(() => {
 </script>
 
 <template>
-    <li
-        v-for="user in activeUsers"
-        :key="user.id">
+    <li v-for="user in activeUsers" :key="user.id">
         {{ user.name }}
     </li>
 </template>

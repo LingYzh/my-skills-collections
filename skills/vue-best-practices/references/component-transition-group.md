@@ -23,12 +23,8 @@ Use `<TransitionGroup>` when individual keyed list items need enter/leave/move a
 
 ```vue
 <template>
-    <TransitionGroup
-        name="list"
-        tag="ul">
-        <li
-            v-for="item in items"
-            :key="item.id">
+    <TransitionGroup name="list" tag="ul">
+        <li v-for="item in items" :key="item.id">
             {{ item.name }}
         </li>
     </TransitionGroup>

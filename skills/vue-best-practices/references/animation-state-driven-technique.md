@@ -37,9 +37,7 @@ const progressStyle = computed(() => {
 
 <template>
     <div class="progress-track">
-        <div
-            class="progress-bar"
-            :style="progressStyle" />
+        <div class="progress-bar" :style="progressStyle" />
     </div>
 </template>
 
@@ -71,14 +69,10 @@ function handlePointerMove(event) {
 </script>
 
 <template>
-    <div
-        class="interactive-area"
-        @pointermove="handlePointerMove">
-        <div
-            class="follower"
-            :style="{
-                transform: `translate(${x}px, ${y}px)`
-            }" />
+    <div class="interactive-area" @pointermove="handlePointerMove">
+        <div class="follower" :style="{
+            transform: `translate(${x}px, ${y}px)`
+        }" />
     </div>
 </template>
 ```

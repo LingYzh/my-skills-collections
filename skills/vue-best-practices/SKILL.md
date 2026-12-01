@@ -6,7 +6,7 @@ metadata:
     author: github.com/vuejs-ai
     customized_by: github.com/LingYzh
     upstream_version: "18.0.0"
-    version: "18.6.0-personal.7"
+    version: "18.6.0-personal.8"
 ---
 
 # Vue Best Practices Workflow
@@ -234,7 +234,8 @@ When reactive choices matter, load `references/reactivity.md`.
 
 When template/SFC structure matters, load `references/sfc.md`.
 
-- Keep SFC sections readable and use four-space indentation. Place `>` or `/>` on the same line as the final attribute.
+- Keep SFC sections readable and use four-space indentation.
+- Pack attributes on the first line and every continuation line. Wrap only when the next attribute would exceed the project's line-width limit. Place `>` or `/>` on the same line as the final attribute.
 - Apply the JS/JSDoc/TS tier.
 - Treat `v-html` as a trust boundary.
 - Application components can prefer scoped/local styles; stable foundation/library components may expose class/module/token style contracts according to the project.
@@ -340,7 +341,7 @@ Before finishing, verify only what is relevant to the task:
 - requested behavior is correct
 - no unrelated architecture/language/dependency migration was introduced
 - edited hand-maintained files use four-space indentation consistently
-- Vue tag endings follow the final attribute on the same line
+- Vue template attributes fill the available width on each line, and each tag ending stays with its final attribute
 - formatter/linter/editor settings preserve the required indentation and Vue tag layout
 - selected references matched the actual task instead of being loaded mechanically
 - reactive primitives are appropriate (`ref()` is not replaced by `shallowRef()` without reason)

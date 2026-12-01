@@ -33,8 +33,7 @@ function showInvalidFeedback() {
 </script>
 
 <template>
-    <div
-        :class="{ 'form--invalid-feedback': invalidFeedback }"
+    <div :class="{ 'form--invalid-feedback': invalidFeedback }"
         @animationend="invalidFeedback = false">
         <button @click="showInvalidFeedback">
             Validate

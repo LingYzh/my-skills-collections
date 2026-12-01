@@ -36,16 +36,11 @@ Use this only when those values are intentionally fixed for the component instan
 
 ```vue
 <template>
-    <div
-        v-for="item in items"
-        :key="item.id"
-        v-memo="[
-            item.id === selectedId,
-            item.id === editingId
-        ]">
-        <ItemCard
-            :item="item"
-            :selected="item.id === selectedId"
+    <div v-for="item in items" :key="item.id" v-memo="[
+        item.id === selectedId,
+        item.id === editingId
+    ]">
+        <ItemCard :item="item" :selected="item.id === selectedId"
             :editing="item.id === editingId" />
     </div>
 </template>

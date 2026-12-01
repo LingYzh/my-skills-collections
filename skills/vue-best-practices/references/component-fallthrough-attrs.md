@@ -89,9 +89,7 @@ function handleClick(event) {
 </script>
 
 <template>
-    <button
-        v-bind="getForwardedAttrs()"
-        @click="handleClick">
+    <button v-bind="getForwardedAttrs()" @click="handleClick">
         <slot />
     </button>
 </template>

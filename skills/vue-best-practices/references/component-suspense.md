@@ -45,9 +45,7 @@ After a boundary has resolved, fallback behavior for later changes depends on ro
 ```vue
 <template>
     <Suspense :timeout="0">
-        <component
-            :is="currentView"
-            :key="viewKey" />
+        <component :is="currentView" :key="viewKey" />
 
         <template #fallback>
             <PageLoadingState />
@@ -80,9 +78,7 @@ function handleResolve() {
 <template>
     <PageProgress v-if="isPending" />
 
-    <Suspense
-        @pending="handlePending"
-        @resolve="handleResolve">
+    <Suspense @pending="handlePending" @resolve="handleResolve">
         <AsyncPage />
 
         <template #fallback>
