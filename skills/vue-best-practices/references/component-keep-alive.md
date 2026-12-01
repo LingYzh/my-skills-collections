@@ -75,8 +75,7 @@ When a cached view must be recreated, use an existing project pattern such as ch
     <KeepAlive>
         <component
             :is="currentPanel"
-            :key="panelKey"
-        />
+            :key="panelKey" />
     </KeepAlive>
 </template>
 ```

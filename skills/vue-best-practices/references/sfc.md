@@ -15,6 +15,7 @@ Use Vue SFCs as the normal component format in build-based Vue projects. Keep la
 - Keep template, script, and component-local styles together in the SFC by default
 - Choose JS / JS + JSDoc / TS according to the main Skill's stability tiers
 - Use four-space indentation in all SFC sections
+- Keep `>` and `/>` on the same line as the final attribute
 - Use PascalCase component filenames and component tags unless the existing project has an explicit incompatible convention
 - Keep templates declarative and extract non-trivial derivation to script
 - Prefer component-scoped styling for application components
@@ -24,6 +25,20 @@ Use Vue SFCs as the normal component format in build-based Vue projects. Keep la
 - Never render untrusted HTML without an existing trusted sanitization boundary
 - Choose `v-if` vs `v-show` based on lifecycle and toggle behavior
 - Apply the uni-app platform gate before using DOM-specific assumptions
+
+## Format Template Tag Endings
+
+Place the opening tag's `>` or the self-closing tag's `/>` on the same line as the final attribute, even when the attributes span multiple lines. Keep the delimiter with the tag name when there are no attributes.
+
+```vue
+<template>
+    <UserCard class="profile-card" :user="user"
+        @select="selectUser">
+        <UserAvatar class="profile-card__avatar" :user="user"
+            v-if="showAvatar" />
+    </UserCard>
+</template>
+```
 
 ## Choose Script Language by Stability
 
@@ -201,8 +216,7 @@ Prefer stable primitive IDs or other stable primitive values.
 <template>
     <li
         v-for="item in items"
-        :key="item.id"
-    >
+        :key="item.id">
         {{ item.name }}
     </li>
 </template>
@@ -226,8 +240,7 @@ const activeUsers = computed(() => {
 <template>
     <li
         v-for="user in activeUsers"
-        :key="user.id"
-    >
+        :key="user.id">
         {{ user.name }}
     </li>
 </template>

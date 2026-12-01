@@ -47,8 +47,7 @@ After a boundary has resolved, fallback behavior for later changes depends on ro
     <Suspense :timeout="0">
         <component
             :is="currentView"
-            :key="viewKey"
-        />
+            :key="viewKey" />
 
         <template #fallback>
             <PageLoadingState />
@@ -83,8 +82,7 @@ function handleResolve() {
 
     <Suspense
         @pending="handlePending"
-        @resolve="handleResolve"
-    >
+        @resolve="handleResolve">
         <AsyncPage />
 
         <template #fallback>

@@ -30,8 +30,7 @@ A wrapper is a candidate for removal when it exists only to add another componen
     <UserRow
         v-for="user in users"
         :key="user.id"
-        :user="user"
-    />
+        :user="user" />
 </template>
 ```
 

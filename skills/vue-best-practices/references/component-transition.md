@@ -39,19 +39,16 @@ Use `<Transition>` for intentional enter/leave or single-view swap motion when t
 <template>
     <Transition
         name="fade"
-        mode="out-in"
-    >
+        mode="out-in">
         <p
             v-if="isActive"
-            key="active"
-        >
+            key="active">
             Active
         </p>
 
         <p
             v-else
-            key="inactive"
-        >
+            key="inactive">
             Inactive
         </p>
     </Transition>

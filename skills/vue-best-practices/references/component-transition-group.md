@@ -25,12 +25,10 @@ Use `<TransitionGroup>` when individual keyed list items need enter/leave/move a
 <template>
     <TransitionGroup
         name="list"
-        tag="ul"
-    >
+        tag="ul">
         <li
             v-for="item in items"
-            :key="item.id"
-        >
+            :key="item.id">
             {{ item.name }}
         </li>
     </TransitionGroup>

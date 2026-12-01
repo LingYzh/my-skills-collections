@@ -218,8 +218,7 @@ function submitProfile(payload) {
 <template>
     <button
         :disabled="isSaving"
-        @click="submitProfile(formData)"
-    >
+        @click="submitProfile(formData)">
         {{ isSaving ? 'Saving...' : 'Save' }}
     </button>
 </template>

@@ -42,13 +42,11 @@ Use this only when those values are intentionally fixed for the component instan
         v-memo="[
             item.id === selectedId,
             item.id === editingId
-        ]"
-    >
+        ]">
         <ItemCard
             :item="item"
             :selected="item.id === selectedId"
-            :editing="item.id === editingId"
-        />
+            :editing="item.id === editingId" />
     </div>
 </template>
 ```

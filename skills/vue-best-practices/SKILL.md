@@ -1,12 +1,12 @@
 ---
 name: vue-best-practices
-description: MUST be used for Vue.js and uni-app Vue tasks. Defaults to Vue 3 Composition API with `<script setup>` for new code while respecting existing project architecture. Chooses JavaScript, optional JSDoc, or TypeScript by code stability; enforces four-space indentation; uses task-scoped reference loading; treats Pinia and Axios as approved ecosystem dependencies; prefers layered request wrappers/API modules; and applies explicit uni-app platform gates plus async UI loading locks.
+description: MUST be used for Vue.js and uni-app Vue tasks. Defaults to Vue 3 Composition API with `script setup` for new code while respecting existing project architecture. Chooses JavaScript, optional JSDoc, or TypeScript by code stability; enforces four-space indentation; uses task-scoped reference loading; treats Pinia and Axios as approved ecosystem dependencies; prefers layered request wrappers/API modules; and applies explicit uni-app platform gates plus async UI loading locks.
 license: MIT
 metadata:
     author: github.com/vuejs-ai
     customized_by: github.com/LingYzh
     upstream_version: "18.0.0"
-    version: "18.6.0-personal.6"
+    version: "18.6.0-personal.7"
 ---
 
 # Vue Best Practices Workflow
@@ -234,7 +234,7 @@ When reactive choices matter, load `references/reactivity.md`.
 
 When template/SFC structure matters, load `references/sfc.md`.
 
-- Keep SFC sections readable and use four-space indentation.
+- Keep SFC sections readable and use four-space indentation. Place `>` or `/>` on the same line as the final attribute.
 - Apply the JS/JSDoc/TS tier.
 - Treat `v-html` as a trust boundary.
 - Application components can prefer scoped/local styles; stable foundation/library components may expose class/module/token style contracts according to the project.
@@ -340,7 +340,8 @@ Before finishing, verify only what is relevant to the task:
 - requested behavior is correct
 - no unrelated architecture/language/dependency migration was introduced
 - edited hand-maintained files use four-space indentation consistently
-- formatter/linter/editor settings will not immediately undo the indentation rule
+- Vue tag endings follow the final attribute on the same line
+- formatter/linter/editor settings preserve the required indentation and Vue tag layout
 - selected references matched the actual task instead of being loaded mechanically
 - reactive primitives are appropriate (`ref()` is not replaced by `shallowRef()` without reason)
 - component/composable splitting has a real responsibility/reuse/lifecycle benefit

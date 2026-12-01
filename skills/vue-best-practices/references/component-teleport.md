@@ -30,8 +30,7 @@ Use `<Teleport>` when browser-rendered UI must escape an ancestor's stacking/ove
     <Teleport to="#overlay-root">
         <ModalPanel
             v-if="isOpen"
-            @close="isOpen = false"
-        />
+            @close="isOpen = false" />
     </Teleport>
 </template>
 ```
@@ -52,8 +51,7 @@ const props = defineProps({
 <template>
     <Teleport
         to="#overlay-root"
-        :disabled="props.renderInline"
-    >
+        :disabled="props.renderInline">
         <SidePanel />
     </Teleport>
 </template>
@@ -70,8 +68,7 @@ Teleport changes render placement, not component ownership. Props, events, slots
     <Teleport to="#overlay-root">
         <ChildPanel
             :message="message"
-            @close="isOpen = false"
-        />
+            @close="isOpen = false" />
     </Teleport>
 </template>
 ```

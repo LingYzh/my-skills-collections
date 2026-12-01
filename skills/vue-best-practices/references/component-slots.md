@@ -40,8 +40,7 @@ If the wrapper itself adds layout, spacing, or semantics, avoid rendering it whe
     <article class="card">
         <header
             v-if="$slots.header"
-            class="card__header"
-        >
+            class="card__header">
             <slot name="header" />
         </header>
 
@@ -51,8 +50,7 @@ If the wrapper itself adds layout, spacing, or semantics, avoid rendering it whe
 
         <footer
             v-if="$slots.footer"
-            class="card__footer"
-        >
+            class="card__footer">
             <slot name="footer" />
         </footer>
     </article>
@@ -82,12 +80,10 @@ Use scoped slots when the child owns data/behavior but the parent needs to contr
     <ul>
         <li
             v-for="(item, index) in items"
-            :key="item.id"
-        >
+            :key="item.id">
             <slot
                 :item="item"
-                :index="index"
-            />
+                :index="index" />
         </li>
     </ul>
 </template>

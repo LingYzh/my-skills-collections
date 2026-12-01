@@ -213,8 +213,7 @@ const visibleItems = computed(() => {
 <template>
     <li
         v-for="item in visibleItems"
-        :key="item.id"
-    >
+        :key="item.id">
         {{ item.name }}
     </li>
 </template>
