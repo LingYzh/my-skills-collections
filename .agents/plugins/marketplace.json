@@ -39,6 +39,30 @@
                 "authentication": "ON_INSTALL"
             },
             "category": "Developer Tools"
+        },
+        {
+            "name": "bitbucket-deploy",
+            "source": {
+                "source": "local",
+                "path": "./skills/bitbucket-deploy"
+            },
+            "policy": {
+                "installation": "AVAILABLE",
+                "authentication": "ON_INSTALL"
+            },
+            "category": "Developer Tools"
+        },
+        {
+            "name": "bitbucket-pipeline",
+            "source": {
+                "source": "local",
+                "path": "./skills/bitbucket-pipeline"
+            },
+            "policy": {
+                "installation": "AVAILABLE",
+                "authentication": "ON_INSTALL"
+            },
+            "category": "Developer Tools"
         }
     ]
 }

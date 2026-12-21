@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bitbucket 通用流水线"
+  short_description: "创建 Bitbucket CI/CD，区分强制检查、自动发布、手动全量与单次跳过"
+  default_prompt: "使用 $bitbucket-pipeline 为 team/app 配置每次推送必跑的只读 lint，并检查已有发布过滤规则。"

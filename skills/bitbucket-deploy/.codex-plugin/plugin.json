@@ -1,0 +1,30 @@
+{
+    "name": "bitbucket-deploy",
+    "version": "1.0.0",
+    "description": "按仓库与环境生成 Bitbucket 部署流水线，控制跳过、全量重发和服务端审批",
+    "author": {
+        "name": "LingYzh",
+        "url": "https://github.com/LingYzh"
+    },
+    "homepage": "https://github.com/LingYzh/my-skills-collections",
+    "repository": "https://github.com/LingYzh/my-skills-collections",
+    "skills": "./",
+    "interface": {
+        "displayName": "Bitbucket 部署配置",
+        "shortDescription": "按仓库与环境生成 Bitbucket 部署流水线，控制跳过、全量重发和服务端审批",
+        "longDescription": "按仓库与环境生成 Bitbucket 部署流水线，控制跳过、全量重发和服务端审批",
+        "developerName": "LingYzh",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/LingYzh/my-skills-collections",
+        "defaultPrompt": [
+            "使用 $bitbucket-deploy 为 team/app 的 QA 环境配置预检、自动部署和经审批的手动全量发布。"
+        ]
+    },
+    "keywords": [
+        "agent-skills",
+        "bitbucket",
+        "pipelines",
+        "deployment",
+        "codex"
+    ]
+}

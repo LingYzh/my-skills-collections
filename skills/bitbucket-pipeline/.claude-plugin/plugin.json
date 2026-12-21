@@ -1,0 +1,22 @@
+{
+    "name": "bitbucket-pipeline",
+    "version": "1.0.0",
+    "description": "创建 Bitbucket CI/CD，区分强制检查、自动发布、手动全量与单次跳过",
+    "author": {
+        "name": "LingYzh",
+        "url": "https://github.com/LingYzh"
+    },
+    "homepage": "https://github.com/LingYzh/my-skills-collections",
+    "repository": "https://github.com/LingYzh/my-skills-collections",
+    "displayName": "Bitbucket 通用流水线",
+    "skills": [
+        "./"
+    ],
+    "keywords": [
+        "agent-skills",
+        "bitbucket",
+        "pipelines",
+        "ci-cd",
+        "claude-code"
+    ]
+}

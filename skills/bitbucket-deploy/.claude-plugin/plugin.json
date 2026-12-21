@@ -1,0 +1,22 @@
+{
+    "name": "bitbucket-deploy",
+    "version": "1.0.0",
+    "description": "按仓库与环境生成 Bitbucket 部署流水线，控制跳过、全量重发和服务端审批",
+    "author": {
+        "name": "LingYzh",
+        "url": "https://github.com/LingYzh"
+    },
+    "homepage": "https://github.com/LingYzh/my-skills-collections",
+    "repository": "https://github.com/LingYzh/my-skills-collections",
+    "displayName": "Bitbucket 部署配置",
+    "skills": [
+        "./"
+    ],
+    "keywords": [
+        "agent-skills",
+        "bitbucket",
+        "pipelines",
+        "deployment",
+        "claude-code"
+    ]
+}

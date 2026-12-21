@@ -1,0 +1,6 @@
+{
+    "environment": "staging",
+    "commands": [
+        "sh ci/upload-artifact.sh staging java"
+    ]
+}

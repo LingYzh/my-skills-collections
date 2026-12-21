@@ -1,0 +1,11 @@
+#!/bin/sh
+set -eu
+test "$RELEASE_ACTION" = run
+node ci/change-gate.mjs --tags @SCOPE@ --deploy "$1" --config ci/@SCOPE@.json \
+    --check-base "$RELEASE_BASE" --check-marker "$RELEASE_MARKER"
+command -v sftp >/dev/null
+bash ci/intake-@ID@.sh publish @STACK@
+if ! git push --no-follow-tags origin "$BITBUCKET_COMMIT:refs/tags/deploy/@SCOPE@/$BITBUCKET_BUILD_NUMBER"; then
+    echo 'Verified release but tag write failed. Reconcile before another run.' >&2
+    exit 1
+fi

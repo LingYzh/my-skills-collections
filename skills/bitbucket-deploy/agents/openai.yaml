@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bitbucket 部署配置"
+  short_description: "按仓库与环境生成 Bitbucket 部署流水线，控制跳过、全量重发和服务端审批"
+  default_prompt: "使用 $bitbucket-deploy 为 team/app 的 QA 环境配置预检、自动部署和经审批的手动全量发布。"

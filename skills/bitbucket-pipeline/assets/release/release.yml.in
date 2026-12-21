@@ -1,0 +1,49 @@
+        release-@SCOPE@:
+            - step:
+                  name: 核对手动全量发布版本
+                  image: node:22-bookworm
+                  concurrency-group: release-@SCOPE@
+                  script:
+                      - node ci/change-gate.mjs --tags @SCOPE@ --deploy manual --config ci/@SCOPE@.json --prefix RELEASE
+                  output-variables: [RELEASE_ACTION, RELEASE_BASE, RELEASE_MARKER]
+            - step: &release-build
+                  <<: *build
+                  condition: &release-enabled
+                      state: RELEASE_ACTION == "run"
+            - step: &release-upload
+                  name: 复检环境并上传发布包
+                  image: debian:bookworm-slim
+                  environment: @ENV@
+                  condition: *release-enabled
+                  max-time: 10
+                  script:
+                      - sh ci/upload-artifact.sh @ID@ @STACK@
+            - step:
+                  name: 手动发布并核对回执
+                  image: node:22-bookworm
+                  environment: @ENV@
+                  condition: *release-enabled
+                  concurrency-group: release-@SCOPE@
+                  max-time: 10
+                  script:
+                      - sh ci/release-@SCOPE@.sh manual
+    branches:
+        @BRANCH@:
+            - step:
+                  name: 核对推送标题和累计构建变化
+                  image: node:22-bookworm
+                  concurrency-group: release-@SCOPE@
+                  script:
+                      - node ci/change-gate.mjs --tags @SCOPE@ --deploy auto --config ci/@SCOPE@.json --prefix RELEASE
+                  output-variables: [RELEASE_ACTION, RELEASE_BASE, RELEASE_MARKER]
+            - step: *release-build
+            - step: *release-upload
+            - step:
+                  name: 自动发布并核对回执
+                  image: node:22-bookworm
+                  environment: @ENV@
+                  condition: *release-enabled
+                  concurrency-group: release-@SCOPE@
+                  max-time: 10
+                  script:
+                      - sh ci/release-@SCOPE@.sh auto

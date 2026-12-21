@@ -1,0 +1,30 @@
+{
+    "name": "bitbucket-pipeline",
+    "version": "1.0.0",
+    "description": "创建 Bitbucket CI/CD，区分强制检查、自动发布、手动全量与单次跳过",
+    "author": {
+        "name": "LingYzh",
+        "url": "https://github.com/LingYzh"
+    },
+    "homepage": "https://github.com/LingYzh/my-skills-collections",
+    "repository": "https://github.com/LingYzh/my-skills-collections",
+    "skills": "./",
+    "interface": {
+        "displayName": "Bitbucket 通用流水线",
+        "shortDescription": "创建 Bitbucket CI/CD，区分强制检查、自动发布、手动全量与单次跳过",
+        "longDescription": "创建 Bitbucket CI/CD，区分强制检查、自动发布、手动全量与单次跳过",
+        "developerName": "LingYzh",
+        "category": "Developer Tools",
+        "websiteURL": "https://github.com/LingYzh/my-skills-collections",
+        "defaultPrompt": [
+            "使用 $bitbucket-pipeline 为 team/app 配置每次推送必跑的只读 lint，并检查已有发布过滤规则。"
+        ]
+    },
+    "keywords": [
+        "agent-skills",
+        "bitbucket",
+        "pipelines",
+        "ci-cd",
+        "codex"
+    ]
+}

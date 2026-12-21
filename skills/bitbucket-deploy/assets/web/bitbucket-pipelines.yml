@@ -1,0 +1,50 @@
+# Merge with existing pipelines. Adjust the image, tests and output paths.
+definitions:
+    caches:
+        npm-node22:
+            key:
+                files:
+                    - package-lock.json
+            path: ~/.npm/_cacache
+    steps:
+        - step: &build
+              name: 测试并打包前端
+              caches: [npm-node22]
+              image: node:22-bookworm
+              max-time: 30
+              script:
+                  - mkdir payload
+                  - test -s package-lock.json
+                  - npm ci --prefer-offline
+                  - npm test
+                  - npm run build
+                  - test -s dist/index.html
+                  - cp -a dist/. payload/
+                  - sh ci/package.sh web
+              artifacts:
+                  - "bundle/**"
+        - step: &check
+              name: 检查 staging 部署环境
+              image: debian:bookworm-slim
+              environment: staging
+              max-time: 5
+              script:
+                  - apt-get update -qq && apt-get install -y --no-install-recommends openssh-client
+                  - bash ci/intake.sh check web
+
+pipelines:
+    custom:
+        build-only:
+            - step: *build
+        check-staging:
+            - step: *check
+        prepare-staging:
+            - step: *build
+            - step:
+                  name: 复检 staging 并上传候选包
+                  image: debian:bookworm-slim
+                  environment: staging
+                  trigger: manual
+                  max-time: 10
+                  script:
+                      - sh ci/upload-artifact.sh staging web

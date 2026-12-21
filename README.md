@@ -15,6 +15,10 @@
 | [`vue-best-practices`](./skills/vue-best-practices/) | Vue 3 / Composition API / uni-app Vue 开发实践 | **v18.6.0-personal.8** | **v18.0.0** | 🔵 **Customized** | ✅ **Active** |
 | [`grilling`](./skills/grilling/) | 需求/方案压力测试与执行前高返工风险歧义澄清 | **v1.2.0-personal.3** | **unversioned @ 85f83d3** | 🔵 **Customized** | ✅ **Active** |
 | [`powershell-windows-cli`](./skills/powershell-windows-cli/) | PowerShell / CMD 与 Windows 编码兼容、native CLI 使用规范 | **v1.2.0-personal.2** | **snapshot @ 90a5953** | 🔵 **Customized** | ✅ **Active** |
+| [`bitbucket-deploy`](./skills/bitbucket-deploy/) | 多环境部署、预检、跳过、手动全量及单次授权 | **v1.0.0** | 自建 | Local only | Active |
+| [`bitbucket-pipeline`](./skills/bitbucket-pipeline/) | 推送 lint、PR 校验、手动任务和通用 CI/CD | **v1.0.0** | 自建 | Local only | Active |
+
+[Bitbucket Pipelines 通用配置与部署 SOP](./docs/bitbucket-pipelines/Bitbucket%20Pipelines%20通用配置与部署%20SOP.md) 包含决策流程图、三种发布方式、授权与回执约定。
 
 ## Installation
 
@@ -32,6 +36,8 @@ codex plugin marketplace add LingYzh/my-skills-collections --ref master
 codex plugin add grilling@lingyzh-skills
 codex plugin add vue-best-practices@lingyzh-skills
 codex plugin add powershell-windows-cli@lingyzh-skills
+codex plugin add bitbucket-deploy@lingyzh-skills
+codex plugin add bitbucket-pipeline@lingyzh-skills
 ```
 
 ### Claude Code Plugin Marketplace
@@ -48,6 +54,8 @@ claude plugin marketplace add LingYzh/my-skills-collections@master
 claude plugin install grilling@lingyzh-skills
 claude plugin install vue-best-practices@lingyzh-skills
 claude plugin install powershell-windows-cli@lingyzh-skills
+claude plugin install bitbucket-deploy@lingyzh-skills
+claude plugin install bitbucket-pipeline@lingyzh-skills
 ```
 
 Claude Code 交互界面也可使用：
@@ -57,6 +65,8 @@ Claude Code 交互界面也可使用：
 /plugin install grilling@lingyzh-skills
 /plugin install vue-best-practices@lingyzh-skills
 /plugin install powershell-windows-cli@lingyzh-skills
+/plugin install bitbucket-deploy@lingyzh-skills
+/plugin install bitbucket-pipeline@lingyzh-skills
 ```
 
 插件内 Skill 会使用宿主的 plugin namespace；启用哪个插件，就只引入对应 Skill。
@@ -69,6 +79,8 @@ GitHub tag `v*` 会触发 Release workflow，从根 `skills/<name>/` 分别生�
 grilling-1.2.0-personal.3.zip
 vue-best-practices-18.6.0-personal.8.zip
 powershell-windows-cli-1.2.0-personal.2.zip
+bitbucket-deploy-1.0.0.zip
+bitbucket-pipeline-1.0.0.zip
 SHA256SUMS.txt
 ```
 
@@ -82,6 +94,12 @@ references/
 ```
 
 ## Skill Details
+
+### bitbucket-deploy 与 bitbucket-pipeline
+
+前者按目标环境生成前端、Java、PHP 部署草稿，默认只暂存。后者面向通用 CI/CD，单独配置 lint 时不会要求部署凭据。两者共享相同的发布判断与授权规则。完整模板需要接入项目自己的切换、健康检查和回滚服务。
+
+本地运行 `python -B scripts/test-bitbucket.py` 验证模板。需要 Python 3.10+、PyYAML、Git、Node 22 和 Bash。Windows 使用 Git Bash，服务端权限检查使用 Linux。测试仅使用临时仓库、模拟 API 和 SFTP，不访问部署环境。
 
 ### vue-best-practices
 
@@ -125,10 +143,14 @@ references/
 
 主要个人化方向：以 Windows 文本编码边界为核心，区分 PowerShell 5.1/7+、脚本源文件、普通文件、Console、PowerShell→native stdin 与 native stdout/stderr；重点兼容 UTF-8/BOM 与 CP932/936/949/950，默认保留 legacy 项目文件编码。进一步强化 native executable 参数传递、`$PSNativeCommandArgumentPassing`、`Start-Process -ArgumentList`、`cmd /c`/`.bat` raw-string 边界、JSON 与 nested `pwsh -Command` quoting、`--%` 限制、`$LASTEXITCODE` 和 PowerShell 7.4+ native byte-stream 行为。
 
+使用 `python scripts/package-bitbucket.py kit-output` 在新目录生成离线套件，包含两个技能、SOP、流程图、模板包、四个技术栈示例及测试。
+
 ## Distribution Architecture
 
 ```text
 skills/
+├── bitbucket-deploy/
+├── bitbucket-pipeline/
 ├── grilling/
 │   ├── SKILL.md
 │   ├── agents/
@@ -185,6 +207,8 @@ Release tag 是**收藏仓库版本**，Skill 自己继续使用各自 frontmatt
 | 🔴 **Needs review** | 来源、版本或兼容性需要重新核对 |
 
 ## Sources & Licenses
+
+- `bitbucket-deploy`、`bitbucket-pipeline` 为本仓库自建技能。
 
 - `vue-best-practices` — [`vuejs-ai/skills`](https://github.com/vuejs-ai/skills) — MIT
 - `grilling` — [`mattpocock/skills`](https://github.com/mattpocock/skills) — MIT

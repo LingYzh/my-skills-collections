@@ -1,0 +1,51 @@
+# Merge with existing pipelines. Adjust the image, tests and output paths.
+definitions:
+    caches:
+        maven-jdk21:
+            key:
+                files:
+                    - pom.xml
+                    - "**/pom.xml"
+                    - .mvn/wrapper/maven-wrapper.properties
+            path: ~/.m2/repository
+    steps:
+        - step: &build
+              name: 测试并打包 Java 应用
+              caches: [maven-jdk21]
+              image: eclipse-temurin:21-jdk-jammy
+              max-time: 30
+              script:
+                  - mkdir payload
+                  - test -s pom.xml
+                  - sh mvnw -B clean verify
+                  - test -s target/app.jar
+                  - jar tf target/app.jar | grep '^META-INF/MANIFEST.MF$'
+                  - cp target/app.jar payload/app.jar
+                  - sh ci/package.sh java
+              artifacts:
+                  - "bundle/**"
+        - step: &check
+              name: 检查 staging 部署环境
+              image: debian:bookworm-slim
+              environment: staging
+              max-time: 5
+              script:
+                  - apt-get update -qq && apt-get install -y --no-install-recommends openssh-client
+                  - bash ci/intake.sh check java
+
+pipelines:
+    custom:
+        build-only:
+            - step: *build
+        check-staging:
+            - step: *check
+        prepare-staging:
+            - step: *build
+            - step:
+                  name: 复检 staging 并上传候选包
+                  image: debian:bookworm-slim
+                  environment: staging
+                  trigger: manual
+                  max-time: 10
+                  script:
+                      - sh ci/upload-artifact.sh staging java
