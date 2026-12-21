@@ -2,7 +2,7 @@
 
 个人使用的 AI Agent Skills 收藏、镜像、定制与分发仓库。
 
-根目录 `skills/` 既是 Skill 源码，也是 Codex / Claude Code 单 Skill 插件本体。每个 Skill 都可以从 marketplace 独立安装；GitHub Release 则只发布与特定 Agent 无关的通用 Skill ZIP。
+根目录 `skills/` 既是 Skill 源码，也是 Codex / Claude Code 单 Skill 插件本体。每个 Skill 都可以从 marketplace 独立安装；GitHub Release 提供每个技能的通用 ZIP 和 Bitbucket Pipelines 完整离线套件。
 
 > 本仓库不是各上游项目的官方镜像。Customized Skill 的行为可能与上游不同。
 
@@ -73,7 +73,7 @@ Claude Code 交互界面也可使用：
 
 ### Generic Skill ZIP Releases
 
-GitHub tag `v*` 会触发 Release workflow，从根 `skills/<name>/` 分别生成通用 ZIP：
+[最新 GitHub Release](https://github.com/LingYzh/my-skills-collections/releases/latest) 包含独立技能和 Bitbucket 套件。附件示例如下。
 
 ```text
 grilling-1.2.0-personal.3.zip
@@ -81,10 +81,12 @@ vue-best-practices-18.6.0-personal.8.zip
 powershell-windows-cli-1.2.0-personal.2.zip
 bitbucket-deploy-1.0.0.zip
 bitbucket-pipeline-1.0.0.zip
+bitbucket-pipelines-complete-1.0.0.zip
+bitbucket-pipelines-complete-1.0.0.zip.sha256
 SHA256SUMS.txt
 ```
 
-每个 ZIP 会排除 `.codex-plugin/` 和 `.claude-plugin/`，ZIP 根目录直接是通用 Skill 内容：
+每个单技能 ZIP 会排除 `.codex-plugin/` 和 `.claude-plugin/`，ZIP 根目录直接是通用 Skill 内容：
 
 ```text
 SKILL.md
@@ -181,19 +183,21 @@ skills/
 
 因此日常修改 Skill 时**不需要运行同步脚本**。修改 `skills/<name>/` 后可以直接提交；只有在 Skill 版本号变化时，需要同步修改该目录下两个 plugin manifest 的版本字段以及 marketplace 中 Claude 条目的版本字段。
 
-CI 只验证 marketplace / plugin manifest 结构和通用 ZIP 内容，不生成或要求提交任何 Skill 副本。
+分发检查核对 Marketplace、插件清单和 ZIP 结构。发布工作流另行运行 Bitbucket 套件测试。仓库仅提交源码及文档，ZIP 由工作流生成。
 
 ## Release
 
-发布新的合集 Release 时创建 `v*` tag 即可；`.github/workflows/release-skills.yml` 会调用：
+合并或推送到 `master` 时，更新以下任一项会触发 [自动发布](./.github/workflows/release-skills.yml)。
 
-```bash
-python scripts/package-skills.py
-```
+- `skills/bitbucket-deploy/**` 或 `skills/bitbucket-pipeline/**`
+- `docs/bitbucket-pipelines/**` 下的 SOP、流程图及相关文档
+- `scripts/package-bitbucket.py`、`scripts/test-bitbucket.py` 或 `.release-version`
 
-然后创建/更新对应 GitHub Release，并上传所有独立 Skill ZIP 与 `SHA256SUMS.txt`。
+其他技能的单独变更仍由维护者决定发布时机。可以推送 `v*` 标签或在 Actions 中手动运行 Release skill ZIPs。手动运行可指定未占用的版本号，留空时使用自动规则。
 
-Release tag 是**收藏仓库版本**，Skill 自己继续使用各自 frontmatter 中的本地版本号，两者互不混用。
+**合集和 Skill 各自管理版本。** `.release-version` 指定合集最低版本，高于已有正式标签时直接采用。否则在最高的 `v主.次.补丁` 标签上递增补丁号。例子为 `v0.3.0` 后自动发布 `v0.3.1`。提升次版本时更新 `.release-version`。已有相同提交的正式标签会复用，重跑不会覆盖已发布的附件。发布任务串行执行。Skill 自身版本仍按前文更新，完整套件文件名沿用部署 Skill 版本，合集标签区分不同批次。
+
+发布前构建所有单技能 ZIP 与离线套件，校验分发结构、外层和内层 SHA-256，再从解压目录执行离线测试。验证失败停止发布。`SHA256SUMS.txt` 覆盖全部 ZIP，完整套件另附独立的 `.sha256` 文件。ZIP 内部使用固定时间戳以便重复构建，请以 Release 标签和提交判断版本。
 
 ## Status Legend
 

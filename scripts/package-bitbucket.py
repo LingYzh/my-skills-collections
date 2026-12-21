@@ -24,7 +24,11 @@ def write(path, text):
 def archive(path, files):
     with zipfile.ZipFile(path, 'x', zipfile.ZIP_DEFLATED) as z:
         for key, body in sorted(files.items()):
-            z.writestr(key, body)
+            # Preserve the original offline kit's ZIP metadata across hosts and rebuilds.
+            entry = zipfile.ZipInfo(key, date_time=(2026, 12, 21, 23, 25, 14))
+            entry.create_system = 0
+            entry.external_attr = 0o600 << 16
+            z.writestr(entry, body, compress_type=zipfile.ZIP_DEFLATED)
     with zipfile.ZipFile(path) as z:
         if z.testzip() or any(z.read(key) != data for key, data in files.items()):
             raise ValueError('Invalid package')

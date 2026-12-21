@@ -33,7 +33,8 @@ def package_skill(skill_dir: Path) -> Path:
             if not path.is_file():
                 continue
             relative = path.relative_to(skill_dir)
-            if relative.parts and relative.parts[0] in EXCLUDED_TOP_LEVEL:
+            if (relative.parts[0] in EXCLUDED_TOP_LEVEL or "__pycache__" in relative.parts
+                    or path.suffix in {".pyc", ".pyo"}):
                 continue
             output.write(path, relative.as_posix())
 

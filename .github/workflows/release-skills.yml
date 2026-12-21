@@ -2,18 +2,25 @@ name: Release skill ZIPs
 
 on:
     push:
-        branches:
-            - master
-        tags:
-            - "v*"
+        branches: [master]
+        tags: ["v*"]
         paths:
             - ".release-version"
+            - "skills/bitbucket-deploy/**"
+            - "skills/bitbucket-pipeline/**"
+            - "docs/bitbucket-pipelines/**"
+            - "scripts/package-bitbucket.py"
+            - "scripts/test-bitbucket.py"
     workflow_dispatch:
         inputs:
             tag:
-                description: "Release tag (for example v0.2.0)"
-                required: true
+                description: "Collection tag, e.g. v0.3.0 (leave blank for automatic patch)"
+                required: false
                 type: string
+
+concurrency:
+    group: collection-release
+    cancel-in-progress: false
 
 permissions:
     contents: write
@@ -21,52 +28,79 @@ permissions:
 jobs:
     release:
         runs-on: ubuntu-latest
+        timeout-minutes: 15
         steps:
-            - name: Checkout repository
+            - name: Checkout tagged history
               uses: actions/checkout@v4
+              with:
+                  fetch-depth: 0
+                  persist-credentials: false
 
-            - name: Set up Python
-              uses: actions/setup-python@v5
+            - uses: actions/setup-python@v5
               with:
                   python-version: "3.12"
 
-            - name: Resolve release tag
-              id: release
-              shell: bash
+            - uses: actions/setup-node@v4
+              with:
+                  node-version: "22"
+
+            - name: Resolve immutable release target
+              id: version
               env:
-                  EVENT_NAME: ${{ github.event_name }}
-                  REF_TYPE: ${{ github.ref_type }}
-                  REF_NAME: ${{ github.ref_name }}
-                  INPUT_TAG: ${{ inputs.tag }}
+                  REQUESTED_TAG: ${{ inputs.tag }}
               run: |
-                  if [[ "$EVENT_NAME" == "workflow_dispatch" ]]; then
-                      TAG="$INPUT_TAG"
-                  elif [[ "$REF_TYPE" == "tag" ]]; then
-                      TAG="$REF_NAME"
-                  else
-                      TAG="$(tr -d '[:space:]' < .release-version)"
+                  set -euo pipefail
+                  if [[ "$GITHUB_REF_TYPE" == tag ]]; then
+                      REQUESTED_TAG="$GITHUB_REF_NAME"
                   fi
+                  tag=$(python scripts/release-tag.py "$REQUESTED_TAG")
+                  echo "tag=$tag" >> "$GITHUB_OUTPUT"
+                  echo "Collection $tag at $GITHUB_SHA"
 
-                  if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
-                      echo "Invalid release tag: $TAG" >&2
-                      exit 1
-                  fi
+            - name: Package and verify skills and offline kit
+              env:
+                  PYTHONDONTWRITEBYTECODE: "1"
+              run: |
+                  set -euo pipefail
+                  python -m pip install --disable-pip-version-check PyYAML==6.0.3
+                  python scripts/package-skills.py
+                  python scripts/validate-distribution.py
+                  python scripts/package-bitbucket.py "$RUNNER_TEMP/kit"
+                  kits=("$RUNNER_TEMP"/kit/bitbucket-pipelines-complete-*.zip)
+                  test "${#kits[@]}" -eq 1
+                  kit=$(basename "${kits[0]}")
+                  cp "$RUNNER_TEMP/kit/$kit" "$RUNNER_TEMP/kit/$kit.sha256" dist/
+                  cat "dist/$kit.sha256" >> dist/SHA256SUMS.txt
+                  (cd dist && sha256sum -c SHA256SUMS.txt)
+                  python -m zipfile -e "dist/$kit" "$RUNNER_TEMP/verify-kit"
+                  (cd "$RUNNER_TEMP/verify-kit" && sha256sum -c SHA256SUMS.txt && python -B scripts/test-bitbucket.py)
+                  echo "KIT_NAME=$kit" >> "$GITHUB_ENV"
 
-                  echo "tag=$TAG" >> "$GITHUB_OUTPUT"
-
-            - name: Build generic Agent Skill ZIPs
-              run: python scripts/package-skills.py
-
-            - name: Create or update GitHub Release
+            - name: Publish verified assets
               env:
                   GH_TOKEN: ${{ github.token }}
-                  TAG: ${{ steps.release.outputs.tag }}
+                  TAG: ${{ steps.version.outputs.tag }}
               run: |
-                  if gh release view "$TAG" >/dev/null 2>&1; then
-                      gh release upload "$TAG" dist/*.zip dist/SHA256SUMS.txt --clobber
-                  else
-                      gh release create "$TAG" dist/*.zip dist/SHA256SUMS.txt \
-                          --generate-notes \
-                          --title "$TAG" \
-                          --target "$GITHUB_SHA"
+                  set -euo pipefail
+                  if gh release view "$TAG" --json isDraft > "$RUNNER_TEMP/existing.json" 2>/dev/null; then
+                      if [[ $(jq -r .isDraft "$RUNNER_TEMP/existing.json") == true ]]; then
+                          echo "::error::A draft already exists. Review it before publishing."
+                          exit 1
+                      fi
+                      test "$(git rev-parse "$TAG^{commit}")" = "$GITHUB_SHA"
+                      echo "Already published $TAG at $GITHUB_SHA. Existing assets preserved."
+                      exit 0
                   fi
+                  cat > "$RUNNER_TEMP/notes.md" <<EOF
+                  ## Bitbucket Pipelines 完整离线套件
+
+                  [下载完整套件 $KIT_NAME](https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$KIT_NAME)
+
+                  包含两个 Bitbucket Skill、通用部署 SOP、流程图、前端与 Java、PHP 模板、四套示例和离线测试。支持自动发布、单次跳过、手动全量发布及服务端限时授权。默认模板仅暂存，真实切换须接入项目发布服务。
+
+                  各 Skill 也可单独下载。SHA256SUMS.txt 提供全部 ZIP 的校验值。
+                  EOF
+                  gh release create "$TAG" dist/*.zip dist/*.zip.sha256 dist/SHA256SUMS.txt \
+                      --target "$GITHUB_SHA" --title "$TAG · 技能合集与 Bitbucket Pipelines 离线套件" \
+                      --notes-file "$RUNNER_TEMP/notes.md" --generate-notes
+                  gh release view "$TAG" --json url,assets --jq '{url, files: [.assets[].name]}'
