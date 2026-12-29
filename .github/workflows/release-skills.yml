@@ -17,6 +17,10 @@ on:
                 description: "Collection tag, e.g. v0.3.0 (leave blank for automatic patch)"
                 required: false
                 type: string
+            verify_only:
+                description: "仅验证打包和回归测试，不创建标签或发布 Release"
+                type: boolean
+                default: false
 
 concurrency:
     group: collection-release
@@ -31,18 +35,19 @@ jobs:
         timeout-minutes: 15
         steps:
             - name: Checkout tagged history
-              uses: actions/checkout@v4
+              uses: actions/checkout@v7
               with:
                   fetch-depth: 0
                   persist-credentials: false
 
-            - uses: actions/setup-python@v5
+            - uses: actions/setup-python@v7
               with:
                   python-version: "3.12"
 
-            - uses: actions/setup-node@v4
+            - uses: actions/setup-node@v7
               with:
                   node-version: "22"
+                  package-manager-cache: false
 
             - name: Resolve immutable release target
               id: version
@@ -77,6 +82,7 @@ jobs:
                   echo "KIT_NAME=$kit" >> "$GITHUB_ENV"
 
             - name: Publish verified assets
+              if: ${{ github.event_name != 'workflow_dispatch' || !inputs.verify_only }}
               env:
                   GH_TOKEN: ${{ github.token }}
                   TAG: ${{ steps.version.outputs.tag }}
