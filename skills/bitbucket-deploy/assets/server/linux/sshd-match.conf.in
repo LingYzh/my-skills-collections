@@ -1,0 +1,11 @@
+# Review placement. Use only at the end of the effective sshd configuration.
+Match User bb-upload-@ID@
+    ChrootDirectory /srv/bitbucket/@ID@/sftp
+    AuthorizedKeysFile /etc/ssh/bitbucket-keys/%u
+    AuthenticationMethods publickey
+    PubkeyAuthentication yes
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    DisableForwarding yes
+    PermitTTY no
+    ForceCommand internal-sftp -d /incoming -u 0027

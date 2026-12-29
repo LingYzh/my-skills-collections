@@ -1,7 +1,7 @@
 {
     "name": "bitbucket-deploy",
-    "version": "1.0.0",
-    "description": "按仓库与环境生成 Bitbucket 部署流水线，控制跳过、全量重发和服务端审批",
+    "version": "1.8.1",
+    "description": "首轮展示流程图和要素清单，确认后配置部署、预演与恢复",
     "author": {
         "name": "LingYzh",
         "url": "https://github.com/LingYzh"
@@ -11,13 +11,13 @@
     "skills": "./",
     "interface": {
         "displayName": "Bitbucket 部署配置",
-        "shortDescription": "按仓库与环境生成 Bitbucket 部署流水线，控制跳过、全量重发和服务端审批",
-        "longDescription": "按仓库与环境生成 Bitbucket 部署流水线，控制跳过、全量重发和服务端审批",
+        "shortDescription": "首轮展示流程图和要素清单，确认后配置部署、预演与恢复",
+        "longDescription": "首轮展示流程图和要素清单，确认后配置部署、预演与恢复",
         "developerName": "LingYzh",
         "category": "Developer Tools",
         "websiteURL": "https://github.com/LingYzh/my-skills-collections",
         "defaultPrompt": [
-            "使用 $bitbucket-deploy 为 team/app 的 QA 环境配置预检、自动部署和经审批的手动全量发布。"
+            "使用 $bitbucket-deploy 先只读扫描并交付要素清单，在回复里展示整体流程图后结束首轮。等我核对后，为 team/app 的 main 配置 Test 环境，保留原审批，配齐发布入口、预演和恢复，先不发版。"
         ]
     },
     "keywords": [

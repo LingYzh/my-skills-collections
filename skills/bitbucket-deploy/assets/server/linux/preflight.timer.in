@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Bitbucket @ID@ readiness
+
+[Timer]
+OnActiveSec=5s
+OnUnitActiveSec=60s
+AccuracySec=5s
+Unit=bb-preflight-@ID@.service
+
+[Install]
+WantedBy=timers.target

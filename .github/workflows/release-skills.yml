@@ -96,7 +96,9 @@ jobs:
 
                   [下载完整套件 $KIT_NAME](https://github.com/$GITHUB_REPOSITORY/releases/download/$TAG/$KIT_NAME)
 
-                  包含两个 Bitbucket Skill、通用部署 SOP、流程图、前端与 Java、PHP 模板、四套示例和离线测试。支持自动发布、单次跳过、手动全量发布及服务端限时授权。默认模板仅暂存，真实切换须接入项目发布服务。
+                  包含两个 Bitbucket Skill、通用部署 SOP、流程图、前端与 Java、PHP 模板、单分支与多分支示例和离线测试。推送默认运行 lint 与单测，手动选定目标后默认直接发布，可按环境启用名单、单次批准或网页确认。包含只读预演、可信首次全量、协议核对、异常恢复与隔离演练，真实切换须接入项目发布服务。
+
+                  两个 Bitbucket Skill 首轮会展示整体流程图并交付分项清单，待用户核对后才按授权继续。离线包附带纯 CI、接管已有部署、配置并发布一次三种可填写的示例。
 
                   各 Skill 也可单独下载。SHA256SUMS.txt 提供全部 ZIP 的校验值。
                   EOF

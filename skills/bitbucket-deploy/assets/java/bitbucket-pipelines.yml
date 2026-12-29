@@ -1,3 +1,4 @@
+# Preflight and staging only. For manual-only releases and lint/unit push checks use render.py with --release-scope.
 # Merge with existing pipelines. Adjust the image, tests and output paths.
 definitions:
     caches:
@@ -35,11 +36,11 @@ definitions:
 
 pipelines:
     custom:
-        build-only:
+        "仅构建Java 服务":
             - step: *build
-        check-staging:
+        "检查部署环境":
             - step: *check
-        prepare-staging:
+        "构建并暂存Java 服务":
             - step: *build
             - step:
                   name: 复检 staging 并上传候选包

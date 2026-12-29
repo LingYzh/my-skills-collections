@@ -1,7 +1,7 @@
 {
     "name": "bitbucket-pipeline",
-    "version": "1.0.0",
-    "description": "创建 Bitbucket CI/CD，区分强制检查、自动发布、手动全量与单次跳过",
+    "version": "1.8.1",
+    "description": "首轮展示流程图和要素清单，确认后配置推送检查与手动任务",
     "author": {
         "name": "LingYzh",
         "url": "https://github.com/LingYzh"

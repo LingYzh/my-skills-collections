@@ -1,2 +1,6 @@
 skills/bitbucket-deploy/assets/** text eol=lf
 skills/bitbucket-pipeline/assets/** text eol=lf
+
+# Keep flowcharts intact even under the LF-only template directories.
+skills/bitbucket-*/assets/**/*.png binary !eol
+docs/bitbucket-pipelines/*.png binary

@@ -1,0 +1,14 @@
+[Unit]
+Description=Bitbucket @ID@ deployment readiness
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=bb-release-@ID@
+EnvironmentFile=/etc/bitbucket-deploy/@ID@/preflight.env
+ExecStart=/usr/bin/bash /etc/bitbucket-deploy/@ID@/preflight.sh
+TimeoutStartSec=45
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=full
+ProtectHome=yes

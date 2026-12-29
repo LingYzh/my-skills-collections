@@ -1,0 +1,12 @@
+# A separate principal and chroot for the protocol 2 read-only state export.
+# Merge only after checking the effective sshd configuration and the host's SFTP options.
+Match User bb-status-@ID@
+    ChrootDirectory /srv/bitbucket/@ID@/readonly
+    AuthorizedKeysFile /etc/ssh/bitbucket-keys/%u
+    AuthenticationMethods publickey
+    PubkeyAuthentication yes
+    PasswordAuthentication no
+    KbdInteractiveAuthentication no
+    DisableForwarding yes
+    PermitTTY no
+    ForceCommand internal-sftp -R -d /status

@@ -1,0 +1,23 @@
+[
+    {
+        "id": "lint",
+        "name": "检查代码规范",
+        "image": "node:22-bookworm",
+        "script": ["npm ci --prefer-offline", "npm run lint"]
+    },
+    {
+        "id": "unit",
+        "name": "运行单元测试",
+        "mode": "on",
+        "image": "node:22-bookworm",
+        "script": ["npm ci --prefer-offline", "npm test"]
+    },
+    {
+        "id": "docs",
+        "name": "生成文档预览",
+        "mode": "off",
+        "image": "node:22-bookworm",
+        "script": ["npm ci --prefer-offline", "npm run docs:build"],
+        "artifacts": ["docs/dist/**"]
+    }
+]

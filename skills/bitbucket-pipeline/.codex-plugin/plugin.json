@@ -1,7 +1,7 @@
 {
     "name": "bitbucket-pipeline",
-    "version": "1.0.0",
-    "description": "创建 Bitbucket CI/CD，区分强制检查、自动发布、手动全量与单次跳过",
+    "version": "1.8.1",
+    "description": "首轮展示流程图和要素清单，确认后配置推送检查与手动任务",
     "author": {
         "name": "LingYzh",
         "url": "https://github.com/LingYzh"
@@ -11,13 +11,13 @@
     "skills": "./",
     "interface": {
         "displayName": "Bitbucket 通用流水线",
-        "shortDescription": "创建 Bitbucket CI/CD，区分强制检查、自动发布、手动全量与单次跳过",
-        "longDescription": "创建 Bitbucket CI/CD，区分强制检查、自动发布、手动全量与单次跳过",
+        "shortDescription": "首轮展示流程图和要素清单，确认后配置推送检查与手动任务",
+        "longDescription": "首轮展示流程图和要素清单，确认后配置推送检查与手动任务",
         "developerName": "LingYzh",
         "category": "Developer Tools",
         "websiteURL": "https://github.com/LingYzh/my-skills-collections",
         "defaultPrompt": [
-            "使用 $bitbucket-pipeline 为 team/app 配置每次推送必跑的只读 lint，并检查已有发布过滤规则。"
+            "使用 $bitbucket-pipeline 先只读扫描并交付要素清单，在回复里展示整体流程图后结束首轮。等我核对后，为 team/app 的 main 配置推送 lint 和单测，手动默认仅跑 lint，并说明怎样调整。"
         ]
     },
     "keywords": [

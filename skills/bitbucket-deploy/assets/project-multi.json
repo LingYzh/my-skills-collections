@@ -1,0 +1,59 @@
+{
+    "strategy": "multi",
+    "repository": "team/app",
+    "stack": "web",
+    "tasks": "tasks.json",
+    "targets": [
+        {
+            "environment": "Test",
+            "branch": "develop",
+            "id": "qa",
+            "scope": "site-qa",
+            "build": [
+                "npm ci --prefer-offline",
+                "npm run build:qa -- --locale \"$BUILD_LOCALE\"",
+                "cp -a dist/. payload/"
+            ],
+            "changes": {
+                "inputs": "all",
+                "skip": [
+                    "docs/",
+                    "README.md"
+                ]
+            },
+            "parameters": [
+                {
+                    "name": "BUILD_LOCALE",
+                    "description": "选择项目构建脚本支持的语言",
+                    "default": "zh-CN",
+                    "allowed-values": [
+                        "zh-CN",
+                        "en-US"
+                    ]
+                }
+            ],
+            "authorization": "direct",
+            "confirm_deployment": false
+        },
+        {
+            "environment": "Staging",
+            "branch": "main",
+            "id": "stage",
+            "scope": "site-stage",
+            "build": [
+                "npm ci --prefer-offline",
+                "npm run build:stage",
+                "cp -a dist/. payload/"
+            ],
+            "changes": {
+                "inputs": "all",
+                "skip": [
+                    "docs/",
+                    "README.md"
+                ]
+            },
+            "authorization": "direct",
+            "confirm_deployment": false
+        }
+    ]
+}

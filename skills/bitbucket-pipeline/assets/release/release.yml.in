@@ -1,49 +1,65 @@
-        release-@SCOPE@:
+        @PREVIEW@:
+            - variables:
+                  - name: RELEASE_MODE
+                    default: "智能判断"
+                    allowed-values: ["智能判断", "强制全量"]
+                    description: 只读预演，不上传、不补标签、不部署
             - step:
-                  name: 核对手动全量发布版本
+                  name: 预演发布并解释版本差异
                   image: node:22-bookworm
-                  concurrency-group: release-@SCOPE@
+                  clone:
+                      depth: full
+                  environment: @ENV@
+                  max-time: 5
                   script:
-                      - node ci/change-gate.mjs --tags @SCOPE@ --deploy manual --config ci/@SCOPE@.json --prefix RELEASE
-                  output-variables: [RELEASE_ACTION, RELEASE_BASE, RELEASE_MARKER]
-            - step: &release-build
+                      - |
+                          set -eu
+                          case "$RELEASE_MODE" in
+                              强制全量) plan=manual ;;
+                              智能判断) plan=smart ;;
+                              *) exit 2 ;;
+                          esac
+                          node ci/change-gate.mjs --preview --tags @SCOPE@ --deploy "$plan" --config ci/@SCOPE@.json --prefix RELEASE
+        @MANUAL@:
+            - step:
+                  name: 核对验收状态与分支，判断是否需要构建
+                  image: node:22-bookworm
+                  environment: @ENV@
+                  concurrency-group: release-@SCOPE@
+                  max-time: 5
+                  script:
+                      - |
+                          set -eu
+                          case "$RELEASE_MODE" in
+                              强制全量) plan=manual ;;
+                              智能判断) plan=smart ;;
+                              *) exit 2 ;;
+                          esac
+                          case "$BB_DO_DEPLOY" in
+                              run) node ci/change-gate.mjs --tags @SCOPE@ --deploy "$plan" --config ci/@SCOPE@.json --prefix RELEASE ;;
+                              skip) echo "RELEASE_ACTION=skip" >> "$BITBUCKET_PIPELINES_VARIABLES_PATH" ;;
+                              *) exit 2 ;;
+                          esac
+                  output-variables: [RELEASE_ACTION, RELEASE_BASE, RELEASE_MARKER, RELEASE_PLAN, RELEASE_TREE]
+            - step: &release-build-@SCOPE@
                   <<: *build
-                  condition: &release-enabled
+                  condition: &release-enabled-@SCOPE@
                       state: RELEASE_ACTION == "run"
-            - step: &release-upload
-                  name: 复检环境并上传发布包
-                  image: debian:bookworm-slim
-                  environment: @ENV@
-                  condition: *release-enabled
-                  max-time: 10
-                  script:
-                      - sh ci/upload-artifact.sh @ID@ @STACK@
-            - step:
-                  name: 手动发布并核对回执
-                  image: node:22-bookworm
-                  environment: @ENV@
-                  condition: *release-enabled
-                  concurrency-group: release-@SCOPE@
-                  max-time: 10
-                  script:
-                      - sh ci/release-@SCOPE@.sh manual
-    branches:
-        @BRANCH@:
-            - step:
-                  name: 核对推送标题和累计构建变化
-                  image: node:22-bookworm
-                  concurrency-group: release-@SCOPE@
-                  script:
-                      - node ci/change-gate.mjs --tags @SCOPE@ --deploy auto --config ci/@SCOPE@.json --prefix RELEASE
-                  output-variables: [RELEASE_ACTION, RELEASE_BASE, RELEASE_MARKER]
-            - step: *release-build
-            - step: *release-upload
-            - step:
-                  name: 自动发布并核对回执
-                  image: node:22-bookworm
-                  environment: @ENV@
-                  condition: *release-enabled
-                  concurrency-group: release-@SCOPE@
-                  max-time: 10
-                  script:
-                      - sh ci/release-@SCOPE@.sh auto
+            - stage: &deploy-@SCOPE@
+                  name: @STAGE@
+                  deployment: @ENV@
+                  condition: *release-enabled-@SCOPE@
+                  steps:
+                      - step:
+                            name: 复检环境并上传发布包
+                            image: debian:bookworm-slim
+                            max-time: 10
+                            script:
+                                - sh ci/upload-artifact.sh @ID@ @STACK@
+                      - step:
+                            name: 发布并验收，核对回执和基准
+                            image: node:22-bookworm
+                            concurrency-group: release-@SCOPE@
+                            max-time: 10
+                            script:
+                                - sh ci/release-@SCOPE@.sh "$RELEASE_PLAN"

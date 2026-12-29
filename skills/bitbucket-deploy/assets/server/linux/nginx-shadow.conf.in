@@ -1,0 +1,16 @@
+# New, isolated local preview only. Check port ownership and include location first.
+server {
+    listen 127.0.0.1:18080;
+    server_name @ID@.example.invalid;
+    root /srv/bitbucket/@ID@/site/current;
+    index index.html;
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+    location ~ /\. {
+        deny all;
+    }
+    location ~* \.(?:js|css|wasm|png|webp|svg|woff2?)$ {
+        try_files $uri =404;
+    }
+}

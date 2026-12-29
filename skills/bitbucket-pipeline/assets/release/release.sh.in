@@ -1,11 +1,15 @@
 #!/bin/sh
 set -eu
 test "$RELEASE_ACTION" = run
+case "${1:-}" in smart|manual) ;; *) exit 2 ;; esac
 node ci/change-gate.mjs --tags @SCOPE@ --deploy "$1" --config ci/@SCOPE@.json \
-    --check-base "$RELEASE_BASE" --check-marker "$RELEASE_MARKER"
+    --check-base "$RELEASE_BASE" --check-marker "$RELEASE_MARKER" --check-tree "$RELEASE_TREE"
 command -v sftp >/dev/null
 bash ci/intake-@ID@.sh publish @STACK@
-if ! git push --no-follow-tags origin "$BITBUCKET_COMMIT:refs/tags/deploy/@SCOPE@/$BITBUCKET_BUILD_NUMBER"; then
-    echo 'Verified release but tag write failed. Reconcile before another run.' >&2
+ref="refs/tags/deploy/@SCOPE@/$BITBUCKET_BUILD_NUMBER"
+if ! git push --no-follow-tags origin "$BITBUCKET_COMMIT:$ref" ||
+   [ "$(git ls-remote --exit-code --refs origin "$ref")" != "$(printf '%s\t%s' "$BITBUCKET_COMMIT" "$ref")" ]; then
+    echo 'TAG_WRITE_FAILED 新版已验收，但未确认标签。核对回执与标签，禁止直接重发。' >&2
     exit 1
 fi
+echo "DEPLOYED 已验收并登记版本 $BITBUCKET_BUILD_NUMBER"

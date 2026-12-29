@@ -15,10 +15,10 @@
 | [`vue-best-practices`](./skills/vue-best-practices/) | Vue 3 / Composition API / uni-app Vue 开发实践 | **v18.6.0-personal.8** | **v18.0.0** | 🔵 **Customized** | ✅ **Active** |
 | [`grilling`](./skills/grilling/) | 需求/方案压力测试与执行前高返工风险歧义澄清 | **v1.2.0-personal.3** | **unversioned @ 85f83d3** | 🔵 **Customized** | ✅ **Active** |
 | [`powershell-windows-cli`](./skills/powershell-windows-cli/) | PowerShell / CMD 与 Windows 编码兼容、native CLI 使用规范 | **v1.2.0-personal.2** | **snapshot @ 90a5953** | 🔵 **Customized** | ✅ **Active** |
-| [`bitbucket-deploy`](./skills/bitbucket-deploy/) | 多环境部署、预检、跳过、手动全量及单次授权 | **v1.0.0** | 自建 | Local only | Active |
-| [`bitbucket-pipeline`](./skills/bitbucket-pipeline/) | 推送 lint、PR 校验、手动任务和通用 CI/CD | **v1.0.0** | 自建 | Local only | Active |
+| [`bitbucket-deploy`](./skills/bitbucket-deploy/) | 单分支或多分支、多环境手动发布与 Linux 迁移 | **v1.8.1** | 自建 | Local only | Active |
+| [`bitbucket-pipeline`](./skills/bitbucket-pipeline/) | 推送 lint 和单测、独立手动任务、项目参数交接 | **v1.8.1** | 自建 | Local only | Active |
 
-[Bitbucket Pipelines 通用配置与部署 SOP](./docs/bitbucket-pipelines/Bitbucket%20Pipelines%20通用配置与部署%20SOP.md) 包含决策流程图、三种发布方式、授权与回执约定。
+[Bitbucket Pipelines 通用配置与部署 SOP](./docs/bitbucket-pipelines/Bitbucket%20Pipelines%20通用配置与部署%20SOP.md) 和[可填写要素清单](./skills/bitbucket-deploy/references/intake.md)说明先只读扫描、交单后结束首轮、缺项时说明受阻步骤和后果、资料齐全时一句话确认即可开工，以及三种操作方式、任务选择、旧站迁移、发布流程图、授权与回执约定。
 
 ## Installation
 
@@ -79,10 +79,10 @@ Claude Code 交互界面也可使用：
 grilling-1.2.0-personal.3.zip
 vue-best-practices-18.6.0-personal.8.zip
 powershell-windows-cli-1.2.0-personal.2.zip
-bitbucket-deploy-1.0.0.zip
-bitbucket-pipeline-1.0.0.zip
-bitbucket-pipelines-complete-1.0.0.zip
-bitbucket-pipelines-complete-1.0.0.zip.sha256
+bitbucket-deploy-1.8.1.zip
+bitbucket-pipeline-1.8.1.zip
+bitbucket-pipelines-complete-1.8.1.zip
+bitbucket-pipelines-complete-1.8.1.zip.sha256
 SHA256SUMS.txt
 ```
 
@@ -99,7 +99,15 @@ references/
 
 ### bitbucket-deploy 与 bitbucket-pipeline
 
-前者按目标环境生成前端、Java、PHP 部署草稿，默认只暂存。后者面向通用 CI/CD，单独配置 lint 时不会要求部署凭据。两者共享相同的发布判断与授权规则。完整模板需要接入项目自己的切换、健康检查和回滚服务。
+[分项清单](skills/bitbucket-deploy/references/intake.md)按需展示仓库、权限、连接和验收。首轮只读核实，交付预填清单并在回复正文中同时展示[整体流程图](docs/bitbucket-pipelines/release-flow.png)。可以分批回填并在同一张清单恢复，纯 CI 不询问部署。配置并实际发布一次时，一张清单分两阶段核对，独立校验本次配置提交、目标与发布授权。
+
+两种分支策略都默认只在推送时跑项目已确认的 lint 和单元测试。所有新环境默认从中文手动入口直接发布，可按目标选择名单、逐次批准或附加网页确认。参见 [项目参数与修改路径](skills/bitbucket-deploy/references/project-parameters.md)。用 `render_project.py` 和 `assets/project-single.json` 或 `assets/project-multi.json` 生成项目草稿，按实际项目调整后交付 `parameters.md`。
+
+[无浏览器核对](skills/bitbucket-deploy/references/platform-access.md) 支持按需核对分支、托管公钥、主机和变量元数据。复读提交号由 Agent 完成。[Linux 接管手册](skills/bitbucket-deploy/references/linux-nginx.md) 覆盖共享路径辨别、安装核对、隔离交换及静态页面资源验收。
+
+前者按目标环境为前端、Java、PHP 配齐手动发布、只读预演与故障恢复草稿，执行发布另需明确授权。后者面向通用 CI/CD，单独配置 lint 时不会要求部署凭据。两者共享相同的发布判断与授权规则。新目标默认手动启动、智能判断、直接发布，可信零历史首发自动全量。项目须接入真实的接收器、切换及健康检测。参阅 [范围示例](skills/bitbucket-deploy/references/decision-examples.md) 和 [协议 2 与恢复](skills/bitbucket-deploy/references/release-v2.md)。
+
+首次使用可从 [准备与交接单](skills/bitbucket-deploy/assets/handover.md)、[Linux 站点接管](skills/bitbucket-deploy/references/linux-nginx.md) 和 [任务选择](skills/bitbucket-pipeline/references/task-selection.md) 开始。两项技能的 `scripts/task_matrix.py` 均可为自定义任务生成手动选择入口。
 
 本地运行 `python -B scripts/test-bitbucket.py` 验证模板。需要 Python 3.10+、PyYAML、Git、Node 22 和 Bash。Windows 使用 Git Bash，服务端权限检查使用 Linux。测试仅使用临时仓库、模拟 API 和 SFTP，不访问部署环境。
 
